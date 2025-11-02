@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CHRG — Clean Energy • Fast Hydration</title>
+    <meta name="description" content="CHRG Performance — premium caffeinated electrolyte blend. Clean energy. Fast hydration. Zero sugar." />
+    <style>
+      :root{ --bg1:#0a0a0a; --bg2:#0f172a; --accent1:#60a5fa; --accent2:#93c5fd; --muted:#94a3b8; --card:#0b1220; }
+      *{box-sizing:border-box}
+      html,body{height:100%}
+      body{margin:0;color:#e5e7eb;font:16px/1.5 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";background:linear-gradient(120deg,var(--bg1),var(--bg2));overflow-x:hidden;position:relative;}
+      /* Pulsing Lightning Bolt Background */
+      .bolt-bg{position:fixed;inset:0;z-index:-1;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+      .bolt-bg svg{width:60vmin;opacity:0.22;animation:pulse 4s infinite ease-in-out;filter:drop-shadow(0 0 70px rgba(96,165,250,0.45));}
+      @keyframes pulse{0%,100%{opacity:0.22;transform:scale(1);}50%{opacity:0.45;transform:scale(1.05);filter:drop-shadow(0 0 140px rgba(147,197,253,0.8));}}
+      .container{max-width:1080px;margin:0 auto;padding:24px;}
+      .nav{position:sticky;top:0;z-index:10;backdrop-filter:saturate(120%) blur(8px);background:rgba(10,10,10,.55);border-bottom:1px solid rgba(255,255,255,.06);}
+      .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;}
+      .brand{display:flex;align-items:center;gap:.6rem;font-weight:900;letter-spacing:.02em;}
+      .logo-mark{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,var(--accent1),#0b1220);box-shadow:0 0 18px rgba(96,165,250,.25);}
+      .cart-btn{position:relative;appearance:none;border:1px solid rgba(255,255,255,.12);color:#e5e7eb;background:rgba(255,255,255,.04);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700;}
+      .cart-count{position:absolute;top:-8px;right:-8px;background:var(--accent1);color:#0b1220;font-weight:900;border-radius:999px;width:22px;height:22px;display:grid;place-items:center;font-size:12px;box-shadow:0 4px 16px rgba(96,165,250,.5);}
+      .headline{margin:14px 0 0;font-weight:900;font-size:clamp(42px,6vw,72px);line-height:1.02;text-align:center;}
+      .sub{margin:14px auto 0;max-width:56ch;color:#cbd5e1;font-size:clamp(14px,1.4vw,18px);text-align:center;}
+      .cta{margin:28px 0 0;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+      .btn{appearance:none;border:0;cursor:pointer;padding:14px 20px;border-radius:14px;font-weight:700;letter-spacing:.01em;}
+      .btn-primary{color:#0b1220;background:linear-gradient(135deg,var(--accent2),var(--accent1));box-shadow:0 6px 28px rgba(96,165,250,.35);}
+      .btn-ghost{color:#e5e7eb;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);}
+
+      /* Store */
+      .store{padding:40px 24px 20px;}
+      .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+      .p-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden;}
+      .p-media{aspect-ratio:4/3;background:linear-gradient(135deg,var(--card),#05070c);display:grid;place-items:center;}
+      .p-badge{font-size:12px;color:#0b1220;background:var(--accent1);padding:6px 10px;border-radius:999px;font-weight:900;}
+      .p-info{padding:14px;display:flex;flex-direction:column;gap:8px;}
+      .p-title{font-weight:800;letter-spacing:.01em;}
+      .p-sub{color:#94a3b8;font-size:14px;}
+      .p-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+      .price{font-weight:900;font-size:18px;}
+      .add{appearance:none;border:0;cursor:pointer;padding:10px 14px;border-radius:12px;font-weight:800;color:#0b1220;background:linear-gradient(135deg,var(--accent2),var(--accent1));box-shadow:0 6px 24px rgba(96,165,250,.35);}
+
+      /* Cart */
+      .drawer{position:fixed;inset:0;pointer-events:none;}
+      .drawer.open{pointer-events:auto;}
+      .backdrop{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .25s ease;}
+      .drawer.open .backdrop{opacity:1;}
+      .panel{position:absolute;right:0;top:0;height:100%;width:min(420px,100%);background:#0b1220;border-left:1px solid rgba(255,255,255,.08);transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column;}
+      .drawer.open .panel{transform:translateX(0);}
+      .panel h3{margin:0;padding:18px 18px 12px;border-bottom:1px solid rgba(255,255,255,.08);font-size:18px;font-weight:900;}
+      .items{padding:12px;display:grid;gap:12px;overflow:auto;}
+      .item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px;border:1px solid rgba(255,255,255,.06);border-radius:12px;background:rgba(255,255,255,.02);}
+      .qty{display:flex;align-items:center;gap:8px;}
+      .qty button{width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#e5e7eb;font-weight:900;cursor:pointer;}
+      .footer{margin-top:auto;padding:14px;border-top:1px solid rgba(255,255,255,.08);display:grid;gap:10px;}
+      .row{display:flex;align-items:center;justify-content:space-between;color:#94a3b8;font-size:14px;}
+      .checkout{appearance:none;border:0;cursor:pointer;padding:14px 16px;border-radius:12px;font-weight:900;color:#0b1220;background:linear-gradient(135deg,var(--accent2),var(--accent1));box-shadow:0 8px 28px rgba(96,165,250,.45);}
+      .muted{color:#94a3b8;font-size:13px;}
+
+      /* Nutrition */
+      .nutrient-section{background:rgba(255,255,255,0.04);border-top:1px solid rgba(255,255,255,0.08);padding:40px 24px 80px;}
+      .nutrover{max-width:900px;margin:0 auto 26px;color:#cbd5e1;text-align:center;}
+      .nutrient-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+      .nutrient-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:16px 16px 18px;text-align:left;}
+      .nutrient-card h3{color:var(--accent1);font-weight:900;margin:0 0 8px 0;font-size:18px;}
+      .nutrient-card p{color:#94a3b8;font-size:14px;margin:0;}
+      .flavor-panels{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;}
+      .panel{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:18px;}
+      .panel h4{margin:0 0 10px 0;font-size:18px;font-weight:900}
+      .facts{display:grid;gap:8px}
+      .fact{display:flex;align-items:center;justify-content:space-between;border-bottom:1px dashed rgba(255,255,255,0.08);padding:6px 0}
+      .fact span:last-child{font-weight:800}
+    </style>
+  </head>
+  <body>
+    <div class="bolt-bg" aria-hidden="true">
+      <svg viewBox="0 0 256 256" fill="none">
+        <defs>
+          <linearGradient id="boltGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3B82F6" />
+            <stop offset="100%" stop-color="#93C5FD" />
+          </linearGradient>
+        </defs>
+        <path d="M150 0L40 160h60l-20 96 100-160h-50l20-96z" fill="url(#boltGradient)"/>
+      </svg>
+    </div>
+
+    <!-- Nav -->
+    <header class="nav">
+      <div class="nav-inner container">
+        <div class="brand">
+          <span class="logo-mark"></span>
+          <span>CHRG</span><span style="color:var(--accent1)">•</span><span style="opacity:.9">Performance</span>
+        </div>
+        <button class="cart-btn" id="openCart">Cart <span class="cart-count" id="cartCount">0</span></button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="container" style="padding:40px 24px 10px;">
+      <h1 class="headline">Clean energy. <span style="color:var(--accent1)">Fast hydration.</span></h1>
+      <p class="sub">Premium caffeinated electrolyte blend. Zero sugar. Smooth focus. Modern flavor. Built for training, study, and late-night builds.</p>
+      <div class="cta">
+        <button class="btn btn-primary" id="scrollToShop">Shop now</button>
+        <a href="#nutrition" class="btn btn-ghost">Nutrition</a>
+      </div>
+    </section>
+
+    <!-- Store Grid -->
+    <section id="store" class="store container">
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <!-- Cart Drawer -->
+    <div class="drawer" id="drawer">
+      <div class="backdrop" id="closeCart" aria-label="Close cart"></div>
+      <aside class="panel" role="dialog" aria-label="Shopping cart">
+        <h3>Your Cart</h3>
+        <div class="items" id="cartItems"></div>
+        <div class="footer">
+          <div class="row"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+          <div class="row"><span>Shipping</span><span class="muted">Calculated at checkout</span></div>
+          <button class="checkout" id="checkoutBtn">Proceed to Checkout</button>
+          <div class="muted">Demo store — connect Stripe/Shopify to accept payments.</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Nutrition Section -->
+    <section id="nutrition" class="nutrient-section">
+      <div class="container">
+        <h2 style="text-align:center;font-size:32px;font-weight:900;margin:0 0 18px 0;">Electrolyte Nutrition & Benefits</h2>
+        <p class="nutrover">Electrolytes support <strong>hydration</strong>, <strong>nerve signaling</strong>, and <strong>muscle performance</strong>. Sodium helps retain fluids; potassium balances muscle contractions; magnesium aids recovery and energy metabolism; calcium supports muscle activation; and our 100&nbsp;mg caffeine delivers smooth focus without the crash.</p>
+        <div class="nutrient-grid">
+          <div class="nutrient-card"><h3>Sodium</h3><p>Maintains fluid balance and supports nerve signals to prevent cramping under heat or effort.</p></div>
+          <div class="nutrient-card"><h3>Potassium</h3><p>Balances sodium, supports muscle contraction and helps reduce fatigue during long sessions.</p></div>
+          <div class="nutrient-card"><h3>Magnesium</h3><p>Key for muscle relaxation, recovery, and converting food into usable energy (ATP).</p></div>
+          <div class="nutrient-card"><h3>Calcium</h3><p>Assists muscle fiber activation and helps limit spasms during intense performance.</p></div>
+          <div class="nutrient-card"><h3>Caffeine (100&nbsp;mg)</h3><p>Clean, sustained focus suitable for training, studying, or gaming.</p></div>
+        </div>
+
+        <h3 style="margin:28px 0 10px 0;text-align:center;font-weight:900">Per-Flavor Facts</h3>
+        <div class="flavor-panels" id="flavorPanels"></div>
+      </div>
+    </section>
+
+    <footer class="container" style="text-align:center;color:#94a3b8;padding:30px 0 60px;">© <span id="y"></span> CHRG Performance · All rights reserved</footer>
+
+    <script>
+      // Store data (Price TBD) + 100 mg caffeine per serving per your spec
+      const products=[
+        {id:'straw', name:'CHRG — Strawberry Lemonade', desc:'100 mg caffeine · crisp & refreshing', price:null, badge:'100 mg', color:'#93c5fd'},
+        {id:'lemon', name:'CHRG — Lemon-Lime', desc:'100 mg caffeine · bright citrus', price:null, badge:'100 mg', color:'#60a5fa'},
+        {id:'peach', name:'CHRG — Peach Guava Mango', desc:'100 mg caffeine · tropical trio', price:null, badge:'100 mg', color:'#7ec9ff'}
+      ];
+
+      // Nutrition (mg/serving). Caffeine set to 100 mg as requested.
+      const nutrition = {
+        'straw': { label:'Strawberry Lemonade', potassium:113, magnesium:250, sodium:null, calcium:null, caffeine:100 },
+        'lemon': { label:'Lemon-Lime',        potassium:113, magnesium:250, sodium:null, calcium:null, caffeine:100 },
+        'peach': { label:'Peach Guava Mango',  potassium:650, magnesium:250, sodium:null, calcium:null, caffeine:100 }
+      };
+
+      const cart=JSON.parse(localStorage.getItem('cart')||'{}');
+      const $=(s)=>document.querySelector(s);
+      const fmt=(n)=> n==null ? 'Price TBD' : '$'+n.toFixed(2);
+
+      function renderProducts(){
+        const grid=$('#productGrid');
+        grid.innerHTML=products.map(p=>`
+          <article class='p-card'>
+            <div class='p-media'>
+              <div style='width:120px;height:120px;border-radius:18px;background:linear-gradient(135deg,${p.color},#0b1220);box-shadow:0 12px 40px rgba(96,165,250,.35);'></div>
+            </div>
+            <div class='p-info'>
+              <div class='p-row'>
+                <h3 class='p-title'>${p.name}</h3>
+                <span class='p-badge'>${p.badge} caffeine</span>
+              </div>
+              <p class='p-sub'>${p.desc}</p>
+              <div class='p-row'>
+                <div class='price'>${fmt(p.price)}</div>
+                <button class='add' data-id='${p.id}'>Add to cart</button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function renderNutrition(){
+        const el = document.getElementById('flavorPanels');
+        el.innerHTML = products.map(p=>{
+          const n = nutrition[p.id] || {};
+          const row = (label, val)=>`<div class='fact'><span>${label}</span><span>${val==null? 'TBD' : (val + ' mg')}</span></div>`;
+          return `
+            <div class='panel'>
+              <h4>${n.label || p.name}</h4>
+              <div class='facts'>
+                ${row('Sodium', n.sodium)}
+                ${row('Potassium', n.potassium)}
+                ${row('Magnesium', n.magnesium)}
+                ${row('Calcium', n.calcium)}
+                ${row('Caffeine', n.caffeine)}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function cartCount(){return Object.values(cart).reduce((a,b)=>a+b.qty,0)}
+      function cartSubtotal(){return Object.values(cart).reduce((a,b)=> a + (typeof b.price==='number' ? b.qty*b.price : 0), 0)}
+      function syncCart(){
+        localStorage.setItem('cart',JSON.stringify(cart));
+        $('#cartCount').textContent=cartCount();
+        $('#subtotal').textContent='$'+cartSubtotal().toFixed(2);
+        const items=$('#cartItems');
+        if(!Object.keys(cart).length){items.innerHTML='<div class="muted">Your cart is empty.</div>';return;}
+        items.innerHTML=Object.values(cart).map(it=>`
+          <div class='item'>
+            <div style='width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,${it.color},#05070c);'></div>
+            <div>
+              <div style='font-weight:800'>${it.name}</div>
+              <div class='muted'>${fmt(it.price)}</div>
+            </div>
+            <div class='qty'>
+              <button data-step='-1' data-id='${it.id}'>−</button>
+              <div style='min-width:24px;text-align:center;font-weight:800'>${it.qty}</div>
+              <button data-step='1' data-id='${it.id}'>+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function addToCart(id){
+        const p=products.find(x=>x.id===id); if(!p) return;
+        cart[id]=cart[id]||{ id:p.id, name:p.name, price:p.price, color:p.color, qty:0 };
+        cart[id].qty += 1; syncCart();
+      }
+      function changeQty(id,step){ if(!cart[id]) return; cart[id].qty += step; if(cart[id].qty<=0) delete cart[id]; syncCart(); }
+      function openDrawer(open){ $('#drawer').classList.toggle('open', !!open); }
+
+      // init
+      renderProducts();
+      renderNutrition();
+      syncCart();
+      document.getElementById('y') && (document.getElementById('y').textContent=new Date().getFullYear());
+
+      document.addEventListener('click',e=>{
+        const add=e.target.closest('.add'); if(add){ addToCart(add.dataset.id); openDrawer(true); }
+        if(e.target.id==='openCart'){ openDrawer(true); }
+        if(e.target.id==='closeCart'){ openDrawer(false); }
+        if(e.target.matches('.qty button')){ const id=e.target.dataset.id; const step=parseInt(e.target.dataset.step,10); changeQty(id, step); }
+        if(e.target.id==='checkoutBtn'){ alert('Demo store: connect Stripe/Shopify to accept payments.'); }
+      });
+
+      document.getElementById('scrollToShop').addEventListener('click',()=>{ document.querySelector('#store').scrollIntoView({behavior:'smooth'}); });
+    </script>
+  </body>
+</html>
